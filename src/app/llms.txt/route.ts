@@ -15,6 +15,9 @@ export function GET() {
 
 - [Home](${SITE_URL}/): What ${SITE_NAME} does, how onboarding works, sample weekly output, and FAQ.
 - [All divisions](${SITE_URL}/divisions): Index of the ${DIVISIONS.length} industry divisions.
+- [About](${SITE_URL}/about): What ${SITE_NAME} does and how it works.
+- [Contact](${SITE_URL}/contact): Book a call or get in touch.
+- [Privacy](${SITE_URL}/privacy) and [Terms](${SITE_URL}/terms)
 
 ## Industry divisions
 

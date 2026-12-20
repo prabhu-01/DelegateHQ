@@ -24,3 +24,8 @@ export const SAME_AS = (process.env.NEXT_PUBLIC_SAME_AS || "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
+
+// Optional legal identity, shown on Contact/Privacy/Terms only when set.
+export const LEGAL_ENTITY = process.env.NEXT_PUBLIC_LEGAL_ENTITY || "";
+export const BUSINESS_ADDRESS = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "";
+export const LEGAL_UPDATED = "December 20, 2026";

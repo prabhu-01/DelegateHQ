@@ -65,6 +65,8 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5">
               {[
                 { label: "All Divisions", href: "/divisions", page: true },
+                { label: "About", href: "/about", page: true },
+                { label: "Contact", href: "/contact", page: true },
                 { label: "How It Works", href: "#how-it-works" },
                 { label: "Proof of Work", href: "#proof" },
                 { label: "Book a Call", href: "#cta" },
@@ -96,7 +98,11 @@ export default function Footer() {
           className="mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3"
           style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
         >
-          <p className="font-mono text-xs" style={{ color: "#1e293b" }}>Everything, handled.</p>
+          <div className="flex items-center gap-4 font-mono text-xs" style={{ color: "#334155" }}>
+            <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-slate-300 transition-colors">Terms</Link>
+            <span style={{ color: "#1e293b" }}>Everything, handled.</span>
+          </div>
           <div className="flex items-center gap-2.5">
             <span className="font-mono text-xs" style={{ color: "#1e293b" }}>11 Industry Divisions — Open</span>
             <span className="relative flex h-1.5 w-1.5">
