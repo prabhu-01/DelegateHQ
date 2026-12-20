@@ -16,6 +16,7 @@ import Proof from "@/components/sections/Proof";
 import FAQ from "@/components/sections/FAQ";
 import CTASection from "@/components/sections/CTASection";
 import Footer from "@/components/Footer";
+import HomeJsonLd from "@/components/HomeJsonLd";
 
 const ThreeBackground = dynamic(() => import("@/components/ThreeBackground"), {
   ssr: false,
@@ -26,6 +27,7 @@ export default function Home() {
 
   return (
     <>
+      <HomeJsonLd />
       <Loader onComplete={() => setLoaded(true)} />
 
       {/* Content is always mounted (not conditionally rendered on `loaded`), so the real

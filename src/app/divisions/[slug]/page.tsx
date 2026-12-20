@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const division = getDivisionBySlug(params.slug);
   if (!division) return {};
-  const title = `${division.name} Division. DelegateHQ`;
+  const title = `${division.name} AI Operations Agency`;
   const keywords = [
     `${division.name} AI operations`,
     `${division.name} ops automation`,
@@ -25,61 +25,85 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     keywords,
     alternates: { canonical: `/divisions/${params.slug}` },
     openGraph: {
-      title,
+      title: `${title} | ${SITE_NAME}`,
       description: division.hero.description,
       type: "website",
-      url: `/divisions/${params.slug}`,
+      url: `${SITE_URL}/divisions/${params.slug}`,
       siteName: SITE_NAME,
       locale: "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${title} | ${SITE_NAME}`,
       description: division.hero.description,
     },
   };
 }
 
-// Service + breadcrumb structured data so search and AI answer engines can
-// resolve exactly what this division offers, who provides it, and where it
-// sits in the site — without having to infer it from prose.
+// Service, FAQ and breadcrumb structured data so search and AI answer engines can
+// resolve exactly what this division offers, who provides it, and where it sits in
+// the site. No price/Offer data on purpose: pricing is not shown on the page, and
+// structured data must match visible content.
 function DivisionJsonLd({ division, slug }: { division: ReturnType<typeof getDivisionBySlug>; slug: string }) {
   if (!division) return null;
   const url = `${SITE_URL}/divisions/${slug}`;
-  const prices = division.pricing.tiers.map((t) => t.price.monthly);
-  const data = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "@id": `${url}/#service`,
-      name: `${division.name} Operations`,
-      serviceType: `${division.name} AI operations`,
-      description: division.hero.description,
-      provider: { "@id": `${SITE_URL}/#organization` },
-      areaServed: "IN",
-      url,
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "INR",
-        lowPrice: Math.min(...prices),
-        highPrice: Math.max(...prices),
-        offerCount: division.pricing.tiers.length,
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${division.name} Division. ${SITE_NAME}`,
+        description: division.hero.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${url}#service` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        inLanguage: "en",
       },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "DelegateHQ", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: `${division.name} Division`, item: url },
-      ],
-    },
-  ];
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: `${division.name} AI Operations`,
+        serviceType: `${division.name} AI operations`,
+        description: division.hero.description,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: ["IN", "SG", "AE"],
+        url,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: `${division.name} operations services`,
+          itemListElement: division.services.items.map((i) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: i.title, description: i.body },
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Divisions", item: `${SITE_URL}/divisions` },
+          { "@type": "ListItem", position: 3, name: `${division.name} Division`, item: url },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: division.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
   return (
     <script
       type="application/ld+json"
       // Structured data only, no user input involved: safe to serialize directly.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }

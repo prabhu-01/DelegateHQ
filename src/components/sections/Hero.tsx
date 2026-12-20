@@ -37,21 +37,21 @@ export default function Hero() {
       <div className="relative w-full max-w-5xl mx-auto flex flex-col items-center text-center gap-7">
 
         {/* Headline */}
-        <div className="flex flex-col items-center" style={{ gap: 0 }}>
-          <motion.h1 {...headlineAnim(0.1)} className="hero-headline text-white">
+        <h1 className="flex flex-col items-center" style={{ gap: 0 }}>
+          <motion.span {...headlineAnim(0.1)} className="hero-headline text-white block">
             Everything,
-          </motion.h1>
-          <motion.h1 {...headlineAnim(0.22)} className="hero-headline text-white">
+          </motion.span>
+          <motion.span {...headlineAnim(0.22)} className="hero-headline text-white block">
             handled.
-          </motion.h1>
-          <motion.h1
+          </motion.span>
+          <motion.span
             {...headlineAnim(0.34)}
-            className="hero-headline hero-headline-gradient"
+            className="hero-headline hero-headline-gradient block"
             style={{ marginTop: "4px" }}
           >
             for your industry.
-          </motion.h1>
-        </div>
+          </motion.span>
+        </h1>
 
         {/* Subhead */}
         <motion.p

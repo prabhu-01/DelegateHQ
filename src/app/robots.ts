@@ -15,6 +15,13 @@ const AI_CRAWLERS = [
   "CCBot",
   "Bytespider",
   "Amazonbot",
+  "OAI-SearchBot",
+  "anthropic-ai",
+  "Applebot-Extended",
+  "Meta-ExternalAgent",
+  "cohere-ai",
+  "DuckAssistBot",
+  "YouBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -24,5 +31,6 @@ export default function robots(): MetadataRoute.Robots {
       ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/" })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

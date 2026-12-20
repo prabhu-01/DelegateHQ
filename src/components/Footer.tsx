@@ -35,7 +35,7 @@ export default function Footer() {
               AI operations agency deploying vertically specialized agent teams across 11 industries. Everything, handled.
             </p>
             <p className="font-mono text-xs" style={{ color: "#1e293b" }}>
-              © 2025 DelegateHQ. All rights reserved.
+              © {new Date().getFullYear()} DelegateHQ. All rights reserved.
             </p>
           </div>
 
@@ -64,11 +64,17 @@ export default function Footer() {
             <h4 className="font-mono text-xs uppercase tracking-widest" style={{ color: "#334155" }}>Company</h4>
             <ul className="flex flex-col gap-2.5">
               {[
+                { label: "All Divisions", href: "/divisions", page: true },
                 { label: "How It Works", href: "#how-it-works" },
                 { label: "Proof of Work", href: "#proof" },
                 { label: "Book a Call", href: "#cta" },
               ].map((link) => (
                 <li key={link.label}>
+                  {link.page ? (
+                    <Link href={link.href} className="text-sm transition-colors duration-150" style={{ color: "#475569" }}>
+                      {link.label}
+                    </Link>
+                  ) : (
                   <button
                     onClick={() => scrollTo(link.href)}
                     className="text-sm transition-colors duration-150 cursor-pointer"
@@ -78,6 +84,7 @@ export default function Footer() {
                   >
                     {link.label}
                   </button>
+                  )}
                 </li>
               ))}
             </ul>
