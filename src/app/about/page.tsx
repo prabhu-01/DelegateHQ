@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell, { Section, ldScript } from "@/components/pages/PageShell";
 import { DIVISIONS } from "@/lib/divisions";
-import { SITE_NAME, SITE_URL, BOOKING_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, BOOKING_URL, FOUNDER } from "@/lib/site";
 
 const DESCRIPTION = `${SITE_NAME} is an AI operations agency. Vertically specialized AI agent teams run support, onboarding, documentation, content and customer success, with human review on every low-confidence output.`;
 
@@ -28,6 +28,7 @@ export default function About() {
         description: DESCRIPTION,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
+        mainEntity: { "@id": `${SITE_URL}/#founder` },
       })}
 
       <Section title="What we do">
@@ -66,6 +67,28 @@ export default function About() {
         <p>
           Our primary audience is bootstrapped SaaS founders in India. We work with any English-speaking company and currently have pilot clients in India, Singapore and the UAE.
         </p>
+      </Section>
+
+      <Section title="Founder">
+        <div className="card p-6 flex flex-col gap-3">
+          <div>
+            <p className="text-lg font-semibold text-white">{FOUNDER.name}</p>
+            <p className="text-sm text-slate-500">
+              {FOUNDER.jobTitle}, {SITE_NAME}
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <li>
+              <a href={FOUNDER.linkedin} rel="me noopener" target="_blank" className="text-white underline underline-offset-4 decoration-white/20 hover:decoration-white/60">LinkedIn</a>
+            </li>
+            <li>
+              <a href={FOUNDER.github} rel="me noopener" target="_blank" className="text-white underline underline-offset-4 decoration-white/20 hover:decoration-white/60">GitHub</a>
+            </li>
+            <li>
+              <a href={`mailto:${FOUNDER.email}`} className="text-white underline underline-offset-4 decoration-white/20 hover:decoration-white/60">{FOUNDER.email}</a>
+            </li>
+          </ul>
+        </div>
       </Section>
 
       <Section title="Talk to us">

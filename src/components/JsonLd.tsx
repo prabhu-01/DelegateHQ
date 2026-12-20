@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, CONTACT_EMAIL, BOOKING_URL, SAME_AS } from "@/lib/site";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, CONTACT_EMAIL, BOOKING_URL, SAME_AS, FOUNDER } from "@/lib/site";
 import { DIVISIONS } from "@/lib/divisions";
 
 // Site-wide entity graph: who the business is, what it offers, and how to reach it.
@@ -43,6 +43,7 @@ export default function JsonLd() {
       "@type": "Offer",
       itemOffered: { "@id": `${SITE_URL}/divisions/${d.slug}#service` },
     })),
+    founder: { "@id": `${SITE_URL}/#founder` },
     contactPoint,
   };
   if (CONTACT_EMAIL) organization.email = CONTACT_EMAIL;
@@ -52,6 +53,16 @@ export default function JsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       organization,
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#founder`,
+        name: FOUNDER.name,
+        jobTitle: FOUNDER.jobTitle,
+        email: FOUNDER.email,
+        url: `${SITE_URL}/about`,
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+        sameAs: [FOUNDER.linkedin, FOUNDER.github],
+      },
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,

@@ -17,7 +17,7 @@ export const SITE_DESCRIPTION =
 
 // Optional public identity details. Set these in the host's env vars to have them
 // published in structured data (strong legitimacy / entity signals). Unset = omitted.
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "prabhu@delegatehq.co";
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || "";
 // Comma-separated profile URLs (LinkedIn, X, GitHub, Crunchbase, ...).
 export const SAME_AS = (process.env.NEXT_PUBLIC_SAME_AS || "")
@@ -29,3 +29,12 @@ export const SAME_AS = (process.env.NEXT_PUBLIC_SAME_AS || "")
 export const LEGAL_ENTITY = process.env.NEXT_PUBLIC_LEGAL_ENTITY || "";
 export const BUSINESS_ADDRESS = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "";
 export const LEGAL_UPDATED = "December 20, 2026";
+
+// Founder identity, published on /about and in Person schema.
+export const FOUNDER = {
+  name: "Prabhu Barik",
+  jobTitle: "Founder",
+  email: "prabhu@delegatehq.co",
+  linkedin: "https://www.linkedin.com/in/prabhu-barik/",
+  github: "https://github.com/prabhu-01",
+};
